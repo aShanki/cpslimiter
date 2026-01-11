@@ -40,7 +40,7 @@ jobs:
       - name: Build
         shell: pwsh
         run: |
-          cl /EHsc /DUNICODE /D_UNICODE main.cpp /Fe:cpslimiter.exe /link user32.lib shell32.lib comctl32.lib
+          cl /EHsc /DUNICODE /D_UNICODE main.cpp /Fe:cpslimiter.exe /link user32.lib shell32.lib comctl32.lib gdi32.lib
           New-Item -ItemType Directory -Force dist | Out-Null
           Copy-Item cpslimiter.exe dist/
 

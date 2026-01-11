@@ -252,6 +252,10 @@ void UpdateSettingsControls(int leftValue, int rightValue) {
     }
 }
 
+HMENU ToMenuId(UINT id) {
+    return reinterpret_cast<HMENU>(static_cast<INT_PTR>(id));
+}
+
 LRESULT CALLBACK LowLevelMouseProc(int nCode, WPARAM wParam, LPARAM lParam) {
     if (nCode == HC_ACTION && g_enabled.load()) {
         if (wParam == WM_LBUTTONDOWN || wParam == WM_RBUTTONDOWN) {
@@ -353,16 +357,16 @@ LRESULT CALLBACK SettingsWndProc(HWND window, UINT message, WPARAM wParam, LPARA
         g_settings.leftTrack = CreateWindowExW(0, TRACKBAR_CLASSW, nullptr,
                                                WS_CHILD | WS_VISIBLE | TBS_AUTOTICKS,
                                                16, 36, 220, 30, window,
-                                               reinterpret_cast<HMENU>(ID_LEFT_TRACK), g_instance, nullptr);
+                                               ToMenuId(ID_LEFT_TRACK), g_instance, nullptr);
         SendMessageW(g_settings.leftTrack, TBM_SETRANGE, TRUE, MAKELONG(0, kMaxCps));
         g_settings.leftEdit = CreateWindowW(L"EDIT", nullptr,
                                             WS_CHILD | WS_VISIBLE | WS_BORDER | ES_NUMBER,
                                             250, 36, 48, 22, window,
-                                            reinterpret_cast<HMENU>(ID_LEFT_EDIT), g_instance, nullptr);
+                                            ToMenuId(ID_LEFT_EDIT), g_instance, nullptr);
         g_settings.leftSpin = CreateWindowW(UPDOWN_CLASSW, nullptr,
                                             WS_CHILD | WS_VISIBLE | UDS_ALIGNRIGHT | UDS_SETBUDDYINT | UDS_ARROWKEYS,
                                             0, 0, 0, 0, window,
-                                            reinterpret_cast<HMENU>(ID_LEFT_SPIN), g_instance, nullptr);
+                                            ToMenuId(ID_LEFT_SPIN), g_instance, nullptr);
         SendMessageW(g_settings.leftSpin, UDM_SETBUDDY, reinterpret_cast<WPARAM>(g_settings.leftEdit), 0);
         SendMessageW(g_settings.leftSpin, UDM_SETRANGE, 0, MAKELONG(kMaxCps, 0));
 
@@ -371,25 +375,25 @@ LRESULT CALLBACK SettingsWndProc(HWND window, UINT message, WPARAM wParam, LPARA
         g_settings.rightTrack = CreateWindowExW(0, TRACKBAR_CLASSW, nullptr,
                                                 WS_CHILD | WS_VISIBLE | TBS_AUTOTICKS,
                                                 16, 98, 220, 30, window,
-                                                reinterpret_cast<HMENU>(ID_RIGHT_TRACK), g_instance, nullptr);
+                                                ToMenuId(ID_RIGHT_TRACK), g_instance, nullptr);
         SendMessageW(g_settings.rightTrack, TBM_SETRANGE, TRUE, MAKELONG(0, kMaxCps));
         g_settings.rightEdit = CreateWindowW(L"EDIT", nullptr,
                                              WS_CHILD | WS_VISIBLE | WS_BORDER | ES_NUMBER,
                                              250, 98, 48, 22, window,
-                                             reinterpret_cast<HMENU>(ID_RIGHT_EDIT), g_instance, nullptr);
+                                             ToMenuId(ID_RIGHT_EDIT), g_instance, nullptr);
         g_settings.rightSpin = CreateWindowW(UPDOWN_CLASSW, nullptr,
                                              WS_CHILD | WS_VISIBLE | UDS_ALIGNRIGHT | UDS_SETBUDDYINT | UDS_ARROWKEYS,
                                              0, 0, 0, 0, window,
-                                             reinterpret_cast<HMENU>(ID_RIGHT_SPIN), g_instance, nullptr);
+                                             ToMenuId(ID_RIGHT_SPIN), g_instance, nullptr);
         SendMessageW(g_settings.rightSpin, UDM_SETBUDDY, reinterpret_cast<WPARAM>(g_settings.rightEdit), 0);
         SendMessageW(g_settings.rightSpin, UDM_SETRANGE, 0, MAKELONG(kMaxCps, 0));
 
         CreateWindowW(L"BUTTON", L"Apply", WS_CHILD | WS_VISIBLE | BS_DEFPUSHBUTTON,
                       110, 150, 80, 26, window,
-                      reinterpret_cast<HMENU>(ID_APPLY), g_instance, nullptr);
+                      ToMenuId(ID_APPLY), g_instance, nullptr);
         CreateWindowW(L"BUTTON", L"Close", WS_CHILD | WS_VISIBLE,
                       200, 150, 80, 26, window,
-                      reinterpret_cast<HMENU>(ID_CLOSE), g_instance, nullptr);
+                      ToMenuId(ID_CLOSE), g_instance, nullptr);
 
         UpdateSettingsControls(g_leftCps, g_rightCps);
         return 0;
