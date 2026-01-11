@@ -1,0 +1,13 @@
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.res
+*.log
+*.tlog
+*.pch
+*.suo
+*.user
+.vs/
+dist/
